@@ -34,6 +34,8 @@ section { padding-block: 88px; border-top: 1px solid var(--border); }
 :lang(ko) .eyebrow { letter-spacing: .04em; }
 /* pretty: when a lead paragraph does wrap, it never leaves one word alone on the last line. */
 .lede { color: var(--fg-muted); font-size: 18px; max-width: 68ch; text-wrap: pretty; }
+/* The integrations page is a reference list as wide as the page, so its descriptions use that width. */
+.page-integrations .lede { max-width: 96ch; }
 .head { display: grid; gap: 14px; margin-bottom: 48px; }
 .head .ds-section__title { margin: 0; }
 
