@@ -32,7 +32,8 @@ section { padding-block: 88px; border-top: 1px solid var(--border); }
 
 .eyebrow { font: 500 13px/1 var(--font-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--fg-muted); }
 :lang(ko) .eyebrow { letter-spacing: .04em; }
-.lede { color: var(--fg-muted); font-size: 18px; max-width: 60ch; }
+/* pretty: when a lead paragraph does wrap, it never leaves one word alone on the last line. */
+.lede { color: var(--fg-muted); font-size: 18px; max-width: 68ch; text-wrap: pretty; }
 .head { display: grid; gap: 14px; margin-bottom: 48px; }
 .head .ds-section__title { margin: 0; }
 
