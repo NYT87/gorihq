@@ -6,7 +6,6 @@ import { fileURLToPath } from 'node:url';
 import integrations from '@gorihq/integrations';
 import {
   DOCS,
-  DOC_FILES,
   ICON,
   REPO,
   integrationList,
@@ -34,8 +33,7 @@ function fill(template, root) {
     .replaceAll('{{integrations_all}}', integrationSections(integrations))
     .replaceAll('{{root}}', root)
     .replaceAll('{{repo}}', REPO)
-    .replaceAll('{{docs_home}}', DOCS)
-    .replaceAll('{{docs}}', DOC_FILES)
+    .replaceAll('{{docs}}', DOCS)
     .replace(/\{\{icon\.(\w+)\}\}/g, (_, name) => {
       if (!ICON[name]) throw new Error(`Unknown icon placeholder: ${name}`);
       return ICON[name];

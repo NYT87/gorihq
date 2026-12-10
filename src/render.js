@@ -2,9 +2,8 @@
 import { icon } from '@nyt87/icons';
 
 export const REPO = 'https://github.com/NYT87/gori';
-// Documentation lives with the code it describes, in the core repository.
-export const DOCS = `${REPO}/tree/main/docs`;
-export const DOC_FILES = `${REPO}/blob/main/docs`;
+// Documentation lives with the code it describes: the core repository builds its own documentation site.
+export const DOCS = 'https://nyt87.github.io/gori/';
 export const SITE_URL = 'https://nyt87.github.io/gorihq/';
 export const CONTACT = 'nyt87@proton.me';
 export const COMPANY_URL = 'https://nyt87.github.io';

@@ -4,7 +4,7 @@
     <h1 id="agents-h" data-i18n="agents.title">Korean services, as tools your agent can call.</h1>
     <p class="lede" data-i18n="agents.lede">Gori turns Naver, Kakao, and more into typed tools with JSON Schemas and stable error codes. Your agent discovers them, calls them, and reads the results, with no glue code per provider.</p>
     <div class="ctas">
-      <a class="ds-btn ds-btn--primary ds-btn--lg" href="{{docs}}/agents.md"><span data-i18n="agents.cta.guide">Read the agent guide</span>{{icon.arrow}}</a>
+      <a class="ds-btn ds-btn--primary ds-btn--lg" href="{{docs}}agents.html"><span data-i18n="agents.cta.guide">Read the agent guide</span>{{icon.arrow}}</a>
       <a class="ds-btn ds-btn--secondary ds-btn--lg" href="{{repo}}" data-i18n="cta.github">View on GitHub</a>
     </div>
   </div>
@@ -56,7 +56,7 @@ const message = await client.beta.messages.toolRunner({
   messages: [{ role: "user", content: "Find three cafés in Seongsu-dong." }],
 });</pre>
         </div>
-        <a class="more-link" href="{{docs}}/agents.md#tool-calling-over-http"><span data-i18n="agents.http.more">Full example with setup</span>{{icon.arrow}}</a>
+        <a class="more-link" href="{{docs}}agents.html#tool-calling-over-http"><span data-i18n="agents.http.more">Full example with setup</span>{{icon.arrow}}</a>
       </article>
       <article class="path">
         <div class="feature-top"><h3 data-i18n="agents.mcp.t">MCP server</h3><span class="ds-badge ds-badge--ok"><span class="ds-badge__dot"></span><span data-i18n="st.ok">Available</span></span></div>
@@ -99,7 +99,7 @@ const message = await client.beta.messages.toolRunner({
         </tbody>
       </table>
     </div>
-    <a class="more-link" href="{{docs}}/api.md#error-codes"><span data-i18n="agents.err.more">All error codes</span>{{icon.arrow}}</a>
+    <a class="more-link" href="{{docs}}api.html#error-codes"><span data-i18n="agents.err.more">All error codes</span>{{icon.arrow}}</a>
   </div>
 </section>
 
@@ -116,7 +116,7 @@ const message = await client.beta.messages.toolRunner({
   -H 'Content-Type: application/json' -d '{"query":"성수 카페"}'</pre>
     </div>
     <div class="ctas">
-      <a class="ds-btn ds-btn--primary ds-btn--lg" href="{{docs}}/api.md"><span data-i18n="agents.api.cta">HTTP API reference</span>{{icon.arrow}}</a>
+      <a class="ds-btn ds-btn--primary ds-btn--lg" href="{{docs}}api.html"><span data-i18n="agents.api.cta">HTTP API reference</span>{{icon.arrow}}</a>
       <a class="ds-btn ds-btn--secondary ds-btn--lg" href="{{root}}index.html#deploy" data-i18n="cta.selfhost">Self-host Gori</a>
     </div>
   </div>
