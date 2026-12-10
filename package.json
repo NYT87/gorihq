@@ -6,6 +6,8 @@
     "node": ">=24"
   },
   "scripts": {
+    "build": "node src/build.js",
+    "test": "node --test test/*.test.js",
     "lint": "eslint .",
     "format": "prettier --write --no-error-on-unmatched-pattern \"**/*.{js,mjs}\"",
     "format:check": "prettier --check --no-error-on-unmatched-pattern \"**/*.{js,mjs}\"",
@@ -13,9 +15,16 @@
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
+    "@fontsource/ibm-plex-sans": "5.3.0",
+    "@fontsource/ibm-plex-sans-kr": "5.3.0",
+    "@fontsource/jetbrains-mono": "5.3.0",
+    "@nyt87/icons": "1.1.0",
+    "@nyt87/tokens": "0.1.5",
+    "@nyt87/ui": "0.3.4",
     "eslint": "^10.16.0",
     "eslint-config-prettier": "^10.2.0",
     "globals": "^17.15.0",
     "prettier": "^3.10.2"
-  }
+  },
+  "description": "Gori public website (homepage, agents, pricing, legal pages), built to static HTML for GitHub Pages."
 }

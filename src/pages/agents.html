@@ -1,0 +1,123 @@
+<section class="page-hero" aria-labelledby="agents-h">
+  <div class="ds-container">
+    <div class="eyebrow" data-i18n="agents.eyebrow">For agents</div>
+    <h1 id="agents-h" data-i18n="agents.title">Korean services, as tools your agent can call.</h1>
+    <p class="lede" data-i18n="agents.lede">Gori turns Naver, Kakao, and more into typed tools with JSON Schemas and stable error codes. Your agent discovers them, calls them, and reads the results, with no glue code per provider.</p>
+    <div class="ctas">
+      <a class="ds-btn ds-btn--primary ds-btn--lg" href="{{docs}}/agents.md"><span data-i18n="agents.cta.guide">Read the agent guide</span>{{icon.arrow}}</a>
+      <a class="ds-btn ds-btn--secondary ds-btn--lg" href="{{repo}}" data-i18n="cta.github">View on GitHub</a>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="loop-h">
+  <div class="ds-container">
+    <div class="head">
+      <div class="eyebrow" data-i18n="agents.loop.eyebrow">The loop</div>
+      <h2 class="ds-section__title" id="loop-h" data-i18n="agents.loop.title">How an agent uses Gori</h2>
+    </div>
+    <ol class="ds-steps steps">
+      <li><h3 class="ds-steps__title" data-i18n="agents.l1.t">Discover</h3><p class="ds-steps__text" data-i18n="agents.l1.d">Fetch the catalog. Every tool has an ID, a description, and a JSON Schema for its input.</p><div class="snippet">GET /v1/tools</div></li>
+      <li><h3 class="ds-steps__title" data-i18n="agents.l2.t">Offer</h3><p class="ds-steps__text" data-i18n="agents.l2.d">Pass the tools to your model as tool definitions. The schemas drop in unchanged.</p><div class="snippet">kakao_search_search_places</div></li>
+      <li><h3 class="ds-steps__title" data-i18n="agents.l3.t">Call</h3><p class="ds-steps__text" data-i18n="agents.l3.d">When the model picks a tool, send its arguments to Gori. Gori validates them and calls the provider.</p><div class="snippet">POST /v1/tools/{id}/execute</div></li>
+      <li><h3 class="ds-steps__title" data-i18n="agents.l4.t">Return</h3><p class="ds-steps__text" data-i18n="agents.l4.d">Hand the result back to the model: provider data, or an error code it can act on. Each call carries an execution id to find it in the dashboard.</p><div class="snippet">{ "data": …, "execution_id": "…" }
+{ "error": "invalid_input", "execution_id": "…" }</div></li>
+    </ol>
+  </div>
+</section>
+
+<section aria-labelledby="paths-h">
+  <div class="ds-container">
+    <div class="head">
+      <div class="eyebrow" data-i18n="agents.paths.eyebrow">Connect</div>
+      <h2 class="ds-section__title" id="paths-h" data-i18n="agents.paths.title">Two ways to connect your agent</h2>
+    </div>
+    <div class="paths">
+      <article class="path">
+        <div class="feature-top"><h3 data-i18n="agents.http.t">Tool calling over HTTP</h3><span class="ds-badge ds-badge--ok"><span class="ds-badge__dot"></span><span data-i18n="st.ok">Available</span></span></div>
+        <p data-i18n="agents.http.d">Works today with Claude, OpenAI, or any model with tool use. Map each catalog tool to a tool definition and forward calls to the execute route.</p>
+        <div class="ds-code">
+          <div class="ds-code__bar"><span>agent.js</span>
+            <button class="ds-btn ds-btn--ghost ds-btn--icon-only ds-btn--sm copy" type="button" data-copy-from="code-http" aria-label="Copy example">{{icon.copy}}</button></div>
+<pre id="code-http">const { tools: catalog } = await (await fetch(`${GORI}/v1/tools`, { headers })).json();
+
+const tools = catalog.map((tool) =&gt; betaTool({
+  name: tool.id.replaceAll(".", "_"),
+  description: tool.description,
+  inputSchema: tool.inputSchema,
+  run: async (input) =&gt; JSON.stringify(await (await fetch(
+    `${GORI}/v1/tools/${tool.id}/execute`,
+    { method: "POST", headers, body: JSON.stringify(input) },
+  )).json()),
+}));
+
+const message = await client.beta.messages.toolRunner({
+  model: "claude-opus-5-5", max_tokens: 16000, tools,
+  messages: [{ role: "user", content: "Find three cafés in Seongsu-dong." }],
+});</pre>
+        </div>
+        <a class="more-link" href="{{docs}}/agents.md#tool-calling-over-http"><span data-i18n="agents.http.more">Full example with setup</span>{{icon.arrow}}</a>
+      </article>
+      <article class="path">
+        <div class="feature-top"><h3 data-i18n="agents.mcp.t">MCP server</h3><span class="ds-badge ds-badge--ok"><span class="ds-badge__dot"></span><span data-i18n="st.ok">Available</span></span></div>
+        <p data-i18n="agents.mcp.d">Connect Claude Code, Cursor, or any MCP client to your Gori URL with your Gori key. Tools appear in the agent with no code. Runs on Docker and Cloudflare Workers.</p>
+        <div class="ds-code">
+          <div class="ds-code__bar"><span data-i18n="agents.mcp.preview">Setup</span>
+            <button class="ds-btn ds-btn--ghost ds-btn--icon-only ds-btn--sm copy" type="button" data-copy-from="code-mcp" aria-label="Copy command">{{icon.copy}}</button></div>
+<pre id="code-mcp">claude mcp add --transport http gori \
+  https://&lt;your-gori&gt;/mcp \
+  --header "Authorization: Bearer &lt;key&gt;"</pre>
+        </div>
+        <p class="path-note" data-i18n="agents.mcp.note">Stateless Streamable HTTP with the same keys as the HTTP API. Tool names use underscores (kakao_search_search_places) and failures come back as tool errors the model can read.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="errors-h">
+  <div class="ds-container">
+    <div class="head">
+      <div class="eyebrow" data-i18n="agents.err.eyebrow">Recovery</div>
+      <h2 class="ds-section__title" id="errors-h" data-i18n="agents.err.title">Errors your model can act on</h2>
+      <p class="lede" data-i18n="agents.err.lede">Gori answers with stable snake_case codes instead of raw provider errors, so the model can tell what went wrong and what to do next.</p>
+    </div>
+    <div class="ds-table-wrap" role="region" aria-labelledby="errors-h" tabindex="0">
+      <table class="ds-table ds-table--wrap compare compare--small">
+        <thead><tr><th scope="col" data-i18n="agents.err.code">Code</th><th scope="col" data-i18n="agents.err.means">What it means for the agent</th></tr></thead>
+        <tbody>
+          <tr><th scope="row"><code>invalid_input</code></th><td data-i18n="agents.err.e1">The arguments don't match the tool's schema. Fix them and call again.</td></tr>
+          <tr><th scope="row"><code>unknown_tool</code></th><td data-i18n="agents.err.e2">The tool ID isn't in the catalog. Re-read the tool list.</td></tr>
+          <tr><th scope="row"><code>provider_not_configured</code></th><td data-i18n="agents.err.e3">The operator hasn't added credentials for this provider. Tell the user; retrying won't help.</td></tr>
+          <tr><th scope="row"><code>provider_not_connected</code></th><td data-i18n="agents.err.e6">This workspace has no credentials for the provider. Tell the user to connect it; retrying won't help.</td></tr>
+          <tr><th scope="row"><code>connection_required</code> (409)</th><td data-i18n="agents.err.e8">The tool needs a connected account or one of several saved keys, and none was named. Pick one of the returned labels, or tell the user to connect one.</td></tr>
+          <tr><th scope="row"><code>connection_not_found</code>, <code>connection_scope_missing</code>, <code>connection_expired</code></th><td data-i18n="agents.err.e9">The named account is unknown, lacks the needed permission, or its access was revoked. Use another account, or tell the user to reconnect it.</td></tr>
+          <tr><th scope="row"><code>tool_not_allowed</code> (403)</th><td data-i18n="agents.err.e10">This key may not call that tool, or use connections. Tell the user; retrying won't help.</td></tr>
+          <tr><th scope="row"><code>rate_limited</code> (429)</th><td data-i18n="agents.err.e11">Too many calls to that provider this minute. Wait the seconds it gives, then retry once.</td></tr>
+          <tr><th scope="row"><code>quota_exceeded</code> (429)</th><td data-i18n="agents.err.e7">This workspace used its monthly allowance. Tell the user; retrying won't help until the allowance resets.</td></tr>
+          <tr><th scope="row"><code>provider_error</code> (429)</th><td data-i18n="agents.err.e4">The provider's rate limit was reached. Wait, then retry.</td></tr>
+          <tr><th scope="row"><code>provider_unavailable</code></th><td data-i18n="agents.err.e5">The provider didn't respond in time. Retry later.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <a class="more-link" href="{{docs}}/api.md#error-codes"><span data-i18n="agents.err.more">All error codes</span>{{icon.arrow}}</a>
+  </div>
+</section>
+
+<section aria-labelledby="noagent-h">
+  <div class="ds-container head" style="margin-bottom:0">
+    <div class="eyebrow" data-i18n="agents.api.eyebrow">No agent?</div>
+    <h2 class="ds-section__title" id="noagent-h" data-i18n="agents.api.title">It's a plain HTTP API too.</h2>
+    <p class="lede" data-i18n="agents.api.lede">Agents are who Gori is built for, but scripts, backends, and cron jobs can call the same routes with any HTTP client.</p>
+    <div class="ds-code" style="max-width:760px">
+      <div class="ds-code__bar"><span>curl</span>
+        <button class="ds-btn ds-btn--ghost ds-btn--icon-only ds-btn--sm copy" type="button" data-copy-from="code-curl" aria-label="Copy command">{{icon.copy}}</button></div>
+<pre id="code-curl">curl localhost:3000/v1/tools/kakao_search.search_places/execute \
+  -H "Authorization: Bearer $GORI_API_KEY" \
+  -H 'Content-Type: application/json' -d '{"query":"성수 카페"}'</pre>
+    </div>
+    <div class="ctas">
+      <a class="ds-btn ds-btn--primary ds-btn--lg" href="{{docs}}/api.md"><span data-i18n="agents.api.cta">HTTP API reference</span>{{icon.arrow}}</a>
+      <a class="ds-btn ds-btn--secondary ds-btn--lg" href="{{root}}index.html#deploy" data-i18n="cta.selfhost">Self-host Gori</a>
+    </div>
+  </div>
+</section>
