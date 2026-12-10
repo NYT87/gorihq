@@ -116,11 +116,12 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 /* Providers */
 .providers { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr)); gap: 20px; }
 .provider-note { color: var(--fg-muted); font-size: 14px; }
-.provider { padding: 24px; display: grid; gap: 14px; align-content: start; min-width: 0; }
+/* minmax(0, 1fr): a column may be narrower than its longest word, so a long tool id wraps and stays in the card. */
+.provider { padding: 24px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; align-content: start; min-width: 0; }
 .provider h3 { font-size: 18px; display: flex; align-items: baseline; gap: 8px; }
 .provider h3 small { font-weight: 400; color: var(--fg-muted); font-size: 15px; font-family: "IBM Plex Sans KR", var(--font-sans); }
-.tool { display: grid; gap: 4px; }
-.tool code { color: var(--fg); font-size: 14px; }
+.tool { display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; }
+.tool code { color: var(--fg); font-size: 14px; overflow-wrap: anywhere; }
 .tool span { color: var(--fg-muted); font-size: 14px; }
 .provider.more { background: transparent; border-style: dashed; }
 .provider.more p { color: var(--fg-muted); }
