@@ -108,16 +108,14 @@ test('build writes the public pages, no documentation, and no stale licence or p
     assert.match(home, /id="deploy"/);
     assert.match(home, /Open source · Apache-2\.0/);
     assert.ok(
-      home.includes(`href="${REPO}/blob/main/docs/operations.md"`),
+      home.includes(`href="${DOCS}deployment.html"`),
       'the deploy guide is the core one',
     );
     assert.ok(home.includes(`git clone ${REPO}.git`));
     const agents = await readFile(join(out, 'agents.html'), 'utf8');
     assert.match(agents, /claude-opus-5-5/);
     assert.ok(
-      agents.includes(
-        `href="${REPO}/blob/main/docs/agents.md#tool-calling-over-http"`,
-      ),
+      agents.includes(`href="${DOCS}agents.html#tool-calling-over-http"`),
     );
     assert.match(
       await readFile(join(out, 'pricing.html'), 'utf8'),

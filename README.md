@@ -3,7 +3,7 @@
 The public website for Gori and Gori Cloud: homepage, agents page, integrations, pricing, and the legal pages (website privacy, terms of
 service, refund policy, Gori Cloud privacy policy). Static HTML, published at https://nyt87.github.io/gorihq/.
 
-There is no documentation here. It lives with the code it describes, in [NYT87/gori](https://github.com/NYT87/gori/tree/main/docs),
+There is no documentation here. It lives with the code it describes, in NYT87/gori, which publishes it at https://nyt87.github.io/gori/,
 and this site links to it.
 
 ## Development
