@@ -1,0 +1,166 @@
+<div class="ds-container"><div class="brand-banner"><div><div class="wordmark">Gori <span lang="ko">고리</span></div><p class="banner-title">Korean services.<br>Connected to your agents.</p><p class="banner-ko" lang="ko">AI 에이전트를 현실 세계와 잇는 고리.</p></div><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="none" stroke="var(--fg)" stroke-width="4" stroke-linecap="round" stroke-dasharray="250.81767632271192 301.59289474462014" transform="rotate(-14.695773755934905 50 50)"/><circle cx="50" cy="50" r="48" fill="none" stroke="var(--accent)" stroke-width="4" stroke-linecap="round" stroke-dasharray="33.17521842190821 301.59289474462014" transform="rotate(-64.8 50 50)"/></svg></div></div>
+<section class="hero">
+  <div class="ds-container">
+    <div class="ds-hero hero-copy">
+      <div class="eyebrow" data-i18n="hero.eyebrow">Open source · Apache-2.0</div>
+      <h1 class="ds-hero__title" data-i18n="hero.title">Korean services.<br>Connected to your agents.</h1>
+      <p class="ds-hero__lead" data-i18n="hero.sub">The tool layer for AI agents. Naver, Kakao, OpenDART, Gmail, YouTube and Instagram as typed tools your agent calls over MCP or a plain HTTP API, on your own Cloudflare account or Docker host.</p>
+      <div class="ds-hero__actions">
+        <a class="ds-btn ds-btn--primary ds-btn--lg" href="#deploy"><span data-i18n="cta.selfhost">Self-host Gori</span>{{icon.arrow}}</a>
+        <a class="ds-btn ds-btn--secondary ds-btn--lg" href="{{repo}}" data-i18n="cta.github">View on GitHub</a>
+      </div>
+      <div class="meta">
+        <span>Docker</span><span>Cloudflare Workers</span><span data-i18n="hero.noacct">No Gori account needed</span>
+      </div>
+    </div>
+    <div class="term" aria-label="Example request and response">
+      <div class="term-bar">
+        <div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div class="tabs" role="tablist" aria-label="Example tool">
+          <button type="button" role="tab" data-tab="kakao" aria-selected="true" aria-controls="term-code">kakao_search.search_places</button>
+          <button type="button" role="tab" data-tab="youtube" aria-selected="false" aria-controls="term-code">youtube.search_videos</button>
+        </div>
+        <button class="ds-btn ds-btn--ghost ds-btn--icon-only ds-btn--sm copy" type="button" data-copy-from="term-code" aria-label="Copy example">{{icon.copy}}</button>
+      </div>
+<pre id="term-code" role="tabpanel" tabindex="0"><span class="t-c"># Call a tool from any agent or app</span>
+<span class="t-g">curl</span> localhost:3000/v1/tools/<span class="t-k">kakao_search.search_places</span>/execute \
+  -H <span class="t-s">"Authorization: Bearer $GORI_API_KEY"</span> \
+  -H <span class="t-s">'Content-Type: application/json'</span> \
+  -d <span class="t-s">'{"query":"성수 카페"}'</span></pre>
+    </div>
+  </div>
+</section>
+
+<section id="agents" aria-labelledby="agents-h">
+  <div class="ds-container">
+    <div class="head">
+      <div class="eyebrow" data-i18n="home.agents.eyebrow">Built for agents</div>
+      <h2 class="ds-section__title" id="agents-h" data-i18n="home.agents.title">Made for agents to call. Simple enough for any script.</h2>
+      <p class="lede" data-i18n="home.agents.lede">Every tool has a stable ID, a JSON Schema, and readable error codes, so a model can find the right tool, call it, and recover on its own.</p>
+    </div>
+    <div class="agent-grid">
+      <a class="agent-card ds-card" href="{{root}}agents.html">
+        <div class="feature-top"><h3 data-i18n="home.agents.mcp.t">MCP server</h3><span class="ds-badge ds-badge--ok"><span class="ds-badge__dot"></span><span data-i18n="st.ok">Available</span></span></div>
+        <p data-i18n="home.agents.mcp.d">Point Claude Code, Cursor, or any MCP client at your Gori URL. Tools show up in the agent, no code needed.</p>
+        <code>claude mcp add --transport http gori …/mcp</code>
+      </a>
+      <a class="agent-card ds-card" href="{{root}}agents.html">
+        <div class="feature-top"><h3 data-i18n="home.agents.tools.t">Tool calling</h3><span class="ds-badge ds-badge--ok"><span class="ds-badge__dot"></span><span data-i18n="st.ok">Available</span></span></div>
+        <p data-i18n="home.agents.tools.d">The catalog's JSON Schemas drop straight into Claude or OpenAI tool definitions. Forward each call to Gori.</p>
+        <code>GET /v1/tools → tools: [...]</code>
+      </a>
+      <a class="agent-card ds-card" href="{{docs}}/api.md">
+        <div class="feature-top"><h3 data-i18n="home.agents.api.t">Plain HTTP API</h3><span class="ds-badge ds-badge--ok"><span class="ds-badge__dot"></span><span data-i18n="st.ok">Available</span></span></div>
+        <p data-i18n="home.agents.api.d">No agent? Scripts, backends, and cron jobs call the same routes with any HTTP client.</p>
+        <code>POST /v1/tools/{id}/execute</code>
+      </a>
+    </div>
+    <a class="more-link" href="{{root}}agents.html"><span data-i18n="home.agents.more">How agents connect to Gori</span>{{icon.arrow}}</a>
+  </div>
+</section>
+
+<section class="name" aria-labelledby="name-h">
+  <div class="ds-container">
+    <div class="ring" aria-hidden="true">
+      <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="45" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-dasharray="232.9 282.7" transform="rotate(-11.7 50 50)"/><circle cx="50" cy="50" r="45" fill="none" stroke="var(--accent)" stroke-width="7" stroke-linecap="round" stroke-dasharray="31.1 282.7" transform="rotate(-64.8 50 50)"/></svg>
+    </div>
+    <div class="name-copy">
+      <div class="eyebrow" data-i18n="name.eyebrow">The name</div>
+      <h2 class="ds-section__title" id="name-h" data-i18n="name.title">고리 means a ring, a link.</h2>
+      <p class="pron">go-ree · /ko.ɾi/</p>
+      <p class="lede" data-i18n="name.body">A small piece that joins things into something larger. An agent can decide what to do; acting on it means reaching a real service. Each integration is one more link between intent and action.</p>
+      <blockquote lang="ko">AI 에이전트를 현실 세계와 잇는 고리.<span lang="en">A link between AI agents and the real world.</span></blockquote>
+    </div>
+  </div>
+</section>
+
+<section id="how" aria-labelledby="how-h">
+  <div class="ds-container">
+    <div class="head">
+      <div class="eyebrow" data-i18n="how.eyebrow">How it works</div>
+      <h2 class="ds-section__title" id="how-h" data-i18n="how.title">From clone to first tool call in three steps.</h2>
+    </div>
+    <ol class="ds-steps steps">
+      <li><h3 class="ds-steps__title" data-i18n="how.s1.t">Deploy</h3><p class="ds-steps__text" data-i18n="how.s1.d">Run the Node server with Docker Compose and PostgreSQL, or deploy the same core to Cloudflare Workers.</p><div class="snippet">docker compose up --build -d</div></li>
+      <li><h3 class="ds-steps__title" data-i18n="how.s2.t">Switch on integrations</h3><p class="ds-steps__text" data-i18n="how.s2.d">On the admin dashboard, choose which workspaces may use Naver, Kakao, OpenDART, Gmail, YouTube and Instagram, and enter your platform keys. They are encrypted in your own database.</p><div class="snippet">/admin/ → Integrations</div></li>
+      <li><h3 class="ds-steps__title" data-i18n="how.s3.t">Call tools from your agent</h3><p class="ds-steps__text" data-i18n="how.s3.d">Give your agent the catalog as tools and forward its calls to Gori. Inputs are validated against each tool's JSON Schema. Or connect over MCP: Claude Code, Cursor and other MCP clients list the tools themselves.</p><div class="snippet">GET  /v1/tools
+POST /v1/tools/{id}/execute</div></li>
+    </ol>
+  </div>
+</section>
+
+<section aria-labelledby="feat-h">
+  <div class="ds-container">
+    <div class="head">
+      <div class="eyebrow" data-i18n="feat.eyebrow">What's inside</div>
+      <h2 class="ds-section__title" id="feat-h" data-i18n="feat.title">What ships today, and what's next.</h2>
+      <p class="lede" data-i18n="feat.lede">Each part is labelled with its real status. Gori is early; we'd rather you know.</p>
+    </div>
+    <ul class="ds-features features">
+      <li><div class="feature-top"><h3 class="ds-features__title">Gori Core</h3><span class="ds-badge ds-badge--ok"><span class="ds-badge__dot"></span><span data-i18n="st.ok">Available</span></span></div>
+        <p class="ds-features__text" data-i18n="feat.core">Discover tools, validate inputs, authorize requests, and call provider APIs. Stable tool IDs and snake_case error codes.</p></li>
+      <li><div class="feature-top"><h3 class="ds-features__title" data-i18n="feat.infra.t">Runs on your infrastructure</h3><span class="ds-badge ds-badge--ok"><span class="ds-badge__dot"></span><span data-i18n="st.ok">Available</span></span></div>
+        <p class="ds-features__text" data-i18n="feat.infra">One shared core for Docker and Cloudflare Workers. SQLite, PostgreSQL, and D1 storage adapters.</p></li>
+      <li><div class="feature-top"><h3 class="ds-features__title">Gori Vault</h3><span class="ds-badge ds-badge--accent"><span class="ds-badge__dot"></span><span data-i18n="st.part">Partly built</span></span></div>
+        <p class="ds-features__text" data-i18n="feat.vault">Encrypted credentials and OAuth connections with refresh and revocation. Today, each workspace's provider credentials are encrypted at rest, and a workspace can connect several Google, Instagram, Kakao and Naver accounts that agents use through Gmail, YouTube, Instagram, Kakao and Naver tools; more providers are planned.</p></li>
+      <li><div class="feature-top"><h3 class="ds-features__title">Gori Hub</h3><span class="ds-badge"><span class="ds-badge__dot"></span><span data-i18n="st.plan">Planned</span></span></div>
+        <p class="ds-features__text" data-i18n="feat.hub">Versioned connectors, tool schemas, setup guides, and compatibility notes in one place.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section id="providers" aria-labelledby="prov-h">
+  <div class="ds-container">
+    <div class="head">
+      <div class="eyebrow" data-i18n="prov.eyebrow">Integrations</div>
+      <h2 class="ds-section__title" id="prov-h" data-i18n="prov.title">Start with the services Korea already uses.</h2>
+    </div>
+    {{integrations_list}}
+    <a class="more-link" href="{{root}}integrations.html"><span data-i18n="prov.all">Every integration and tool</span>{{icon.arrow}}</a>
+  </div>
+</section>
+
+<section id="pricing" aria-labelledby="price-h">
+  <div class="ds-container">
+    <div class="head">
+      <div class="eyebrow" data-i18n="price.eyebrow">Pricing</div>
+      <h2 class="ds-section__title" id="price-h" data-i18n="price.title">Free to self-host. A managed cloud is on the way.</h2>
+      <p class="lede" data-i18n="price.lede">The self-hosted edition is the full product, not a trial. Hosting and support are optional.</p>
+    </div>
+    {{pricing_cards}}
+    <a class="more-link" href="{{root}}pricing.html"><span data-i18n="price.more">Compare plans and pricing FAQ</span>{{icon.arrow}}</a>
+  </div>
+</section>
+
+<section id="deploy" class="deploy" aria-labelledby="deploy-h">
+  <div class="ds-container">
+    <div class="head" style="margin-bottom:0">
+      <div class="eyebrow" data-i18n="deploy.eyebrow">Deploy</div>
+      <h2 class="ds-section__title" id="deploy-h" data-i18n="deploy.title">Pick your runtime. Same core on both.</h2>
+    </div>
+    <div class="deploy-grid">
+      <div class="ds-code">
+        <div class="ds-code__bar"><span>Docker Compose</span>
+          <button class="ds-btn ds-btn--ghost ds-btn--icon-only ds-btn--sm copy" type="button" data-copy-from="cmd-docker" aria-label="Copy Docker commands">{{icon.copy}}</button></div>
+<pre id="cmd-docker">git clone {{repo}}.git &amp;&amp; cd gori
+cp .env.example .env
+docker compose up --build -d
+curl localhost:3000/ready</pre>
+      </div>
+      <div class="ds-code">
+        <div class="ds-code__bar"><span>Cloudflare Workers</span>
+          <button class="ds-btn ds-btn--ghost ds-btn--icon-only ds-btn--sm copy" type="button" data-copy-from="cmd-cf" aria-label="Copy Cloudflare commands">{{icon.copy}}</button></div>
+<pre id="cmd-cf">npx wrangler d1 create gori   # put its id in wrangler.jsonc
+npx wrangler d1 migrations apply DB --remote
+npx wrangler secret put GORI_API_KEY   # at least 32 characters: openssl rand -hex 32
+npx wrangler secret put GORI_ENCRYPTION_KEYS
+npx wrangler secret put GORI_ADMIN_KEY   # then enter provider keys at /admin/
+npx wrangler deploy</pre>
+      </div>
+    </div>
+    <div class="ctas">
+      <a class="ds-btn ds-btn--primary ds-btn--lg" href="{{docs}}/operations.md"><span data-i18n="cta.guide">Read the deploy guide</span>{{icon.arrow}}</a>
+      <a class="ds-btn ds-btn--secondary ds-btn--lg" href="{{repo}}" data-i18n="cta.github">View on GitHub</a>
+    </div>
+  </div>
+</section>

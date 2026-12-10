@@ -1,0 +1,251 @@
+/* Gori public site: page layout and sections. Header, footer and buttons are @nyt87/ui; colours are @nyt87/tokens.
+   Layout: single 1200px column; text-left / proof-right rows that stack under 880px. */
+:root {
+  /* Colours, radius and spacing come from @nyt87/tokens, with Gori's palette in assets/gori-theme.css (the shared preset @nyt87/tokens/themes/gori.css). */
+  --font-sans: "IBM Plex Sans", "IBM Plex Sans KR", system-ui, sans-serif;
+  --font-heading: var(--font-sans);
+  --font-mono: "JetBrains Mono", "IBM Plex Sans KR", ui-monospace, monospace;
+  --weight-heading: 600;
+  --tracking-heading: -0.015em;
+  --nav-height: 4rem;
+  /* Same page width as .ds-container: 1200px including the gutters, so the header and footer line up with the sections. */
+  --max-width: 1136px;
+  --page-gutter: 16px;
+}
+@media (min-width: 720px) { :root { --page-gutter: 32px; } }
+:lang(ko) { --font-sans: "IBM Plex Sans KR", "IBM Plex Sans", system-ui, sans-serif; }
+
+* { box-sizing: border-box; }
+html { --header-height: 65px; scrollbar-gutter: stable; scroll-padding-top: calc(var(--header-height) + env(safe-area-inset-top, 0px) + 16px); }
+body { margin: 0; padding-top: env(safe-area-inset-top, 0px); background: var(--bg); color: var(--fg); font: 400 16px/1.55 var(--font-sans); -webkit-font-smoothing: antialiased; }
+:lang(ko) body { line-height: 1.7; }
+:lang(ko) p, :lang(ko) h1, :lang(ko) h2, :lang(ko) h3, :lang(ko) li { word-break: keep-all; overflow-wrap: anywhere; }
+a { color: inherit; text-decoration: none; }
+h1, h2, h3 { margin: 0; font-weight: 600; letter-spacing: -0.015em; text-wrap: balance; }
+:lang(ko) h1, :lang(ko) h2, :lang(ko) h3 { letter-spacing: 0; }
+p { margin: 0; }
+code, .mono { font-family: var(--font-mono); }
+:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; border-radius: 4px; }
+
+section { padding-block: 88px; border-top: 1px solid var(--border); }
+@media (max-width: 719px) { section { padding-block: 56px; } }
+
+.eyebrow { font: 500 13px/1 var(--font-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--fg-muted); }
+:lang(ko) .eyebrow { letter-spacing: .04em; }
+/* pretty: when a lead paragraph does wrap, it never leaves one word alone on the last line. */
+.lede { color: var(--fg-muted); font-size: 18px; max-width: 68ch; text-wrap: pretty; }
+/* The integrations page is a reference list as wide as the page, so its descriptions use that width. */
+.page-integrations .lede { max-width: 96ch; }
+.head { display: grid; gap: 14px; margin-bottom: 48px; }
+.head .ds-section__title { margin: 0; }
+
+
+/* Header and footer: markup and look come from @nyt87/ui. Only Gori's details are here. */
+.ds-header--sticky { top: env(safe-area-inset-top, 0px); }
+.ds-header__link[aria-current='page'] { color: var(--fg); background: var(--bg-sunken); text-decoration: none; }
+.ds-brand { font-size: 19px; font-weight: 600; letter-spacing: 0; }
+.ds-brand .ko { font-family: "IBM Plex Sans KR", var(--font-sans); font-weight: 400; color: var(--fg-muted); }
+.ds-footer { margin-top: 0; }
+.ds-footer .ds-footer__link { color: var(--fg-muted); }
+.ds-footer .ds-footer__link:hover { color: var(--fg); text-decoration: none; }
+.ds-btn svg { width: 18px; height: 18px; }
+/* Safe-area cover */
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
+/* The header never changes size: one fixed 64px row that cannot wrap, on every page, language and scroll position. */
+.ds-header { line-height: 1.5; }
+.ds-header__bar { flex-wrap: nowrap; height: 64px; min-height: 64px; gap: 12px; }
+.ds-header .ds-brand { flex-shrink: 0; white-space: nowrap; line-height: 24px; }
+.ds-header__nav { white-space: nowrap; }
+.ds-header__actions { flex-shrink: 0; }
+.ds-header__actions > * { flex-shrink: 0; }
+/* The links collapse into the menu button below 960px (the shared header's default is 832px). */
+@media (max-width: 960px) { .ds-header__nav { display: none; } .ds-header__menu { display: inline-flex; } .ds-header__actions { margin-left: auto; } }
+@media (min-width: 833px) and (max-width: 960px) { .ds-header__panel:not([hidden]) { display: block; } }
+
+/* Hero */
+.hero { padding-block: 80px 96px; border-top: 0; position: relative; overflow: hidden; }
+.hero::before { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .5;
+  background-image: linear-gradient(var(--border) 1px, transparent 1px), linear-gradient(90deg, var(--border) 1px, transparent 1px);
+  background-size: 40px 40px; -webkit-mask-image: radial-gradient(ellipse 60% 70% at 78% 45%, #000, transparent 70%);
+  mask-image: radial-gradient(ellipse 60% 70% at 78% 45%, #000, transparent 70%); }
+.hero .ds-container { position: relative; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 48px; align-items: center; }
+@media (max-width: 880px) { .hero .ds-container { grid-template-columns: minmax(0, 1fr); gap: 40px; } .hero { padding-block: 48px 64px; } }
+/* The copy column is .ds-hero; the section already sets the vertical space. */
+.hero-copy { min-width: 0; padding-block: 0; }
+:lang(ko) .hero .ds-hero__title { line-height: 1.2; letter-spacing: -0.01em; }
+.ctas { display: flex; flex-wrap: wrap; gap: 12px; }
+.meta { display: flex; flex-wrap: wrap; gap: 8px 20px; font: 400 13px/1.4 var(--font-mono); color: var(--fg-muted); }
+.meta span { display: inline-flex; align-items: center; gap: 8px; }
+.meta span::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+
+/* Terminal */
+.term { background: var(--bg-raised); border: 1px solid var(--border); border-radius: 14px; box-shadow: var(--shadow-md); min-width: 0; overflow: hidden; }
+.term-bar { display: flex; align-items: center; gap: 12px; padding: 10px 10px 10px 16px; border-bottom: 1px solid var(--border); }
+.dots { display: flex; gap: 7px; } .dots i { width: 10px; height: 10px; border-radius: 50%; background: var(--border); }
+.tabs { display: flex; gap: 4px; margin-left: 8px; min-width: 0; overflow-x: auto; scrollbar-width: none; }
+.tabs button { flex: none; }
+.tabs button { min-height: 32px; padding: 0 10px; border-radius: 6px; border: 0; background: transparent; color: var(--fg-muted);
+  font: 500 12.5px/1 var(--font-mono); cursor: pointer; }
+.tabs button[aria-selected="true"] { background: var(--bg-sunken); color: var(--fg); }
+.term-bar .copy { margin-left: auto; }
+.term pre { margin: 0; padding: 20px 22px 22px; overflow-x: auto; font: 400 13.5px/1.65 var(--font-mono); color: var(--fg-muted); }
+.t-k { color: var(--fg); } .t-s { color: var(--ok); } .t-c { color: var(--fg-muted); opacity: .8; } .t-g { color: var(--ok); }
+.cursor { display: inline-block; width: .55em; height: 1.1em; vertical-align: -.2em; background: var(--accent); animation: blink 1.1s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+
+/* Name */
+.name .ds-container { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 56px; align-items: center; }
+@media (max-width: 720px) { .name .ds-container { grid-template-columns: minmax(0, 1fr); gap: 28px; } }
+.ring svg { width: clamp(120px, 16vw, 176px); height: auto; display: block; }
+.name-copy { display: grid; gap: 16px; max-width: 62ch; }
+.name blockquote { margin: 8px 0 0; padding-left: 16px; border-left: 2px solid var(--accent); font-family: "IBM Plex Sans KR", var(--font-sans); font-size: 20px; }
+.name blockquote span { display: block; color: var(--fg-muted); font-family: var(--font-sans); font-size: 15px; margin-top: 4px; }
+.pron { font: 400 14px/1 var(--font-mono); color: var(--fg-muted); }
+
+/* Steps */
+/* Steps are .ds-steps (an ordered list); each step carries a code snippet. */
+.steps { max-width: 72ch; }
+.steps .ds-steps__text { color: var(--fg-muted); }
+.snippet { margin-top: var(--space-3); background: var(--bg-sunken); border-radius: 8px; padding: 14px 16px; overflow-x: auto; font: 400 13px/1.6 var(--font-mono); color: var(--fg); white-space: pre; }
+
+/* Features */
+/* Features are .ds-features; each title shares a row with its status badge. */
+.features { grid-template-columns: repeat(auto-fit, minmax(min(26rem, 100%), 1fr)); }
+.features .feature-top { margin-bottom: var(--space-1); }
+.features .ds-features__title { margin: 0; }
+.feature-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.ds-badge { white-space: nowrap; }
+
+/* Providers */
+
+/* Pricing */
+.plans { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; align-items: stretch; }
+@media (max-width: 960px) { .plans { grid-template-columns: minmax(0, 1fr); max-width: 560px; } }
+.plan { padding: 28px; display: grid; grid-template-rows: auto auto auto 1fr auto; gap: 18px; min-width: 0; }
+.plan.featured { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent) inset; }
+.plan-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 26px; }
+.plan h3 { font-size: 20px; }
+.price { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.price strong { font-size: 40px; font-weight: 600; letter-spacing: -0.02em; line-height: 1; }
+.price span { color: var(--fg-muted); font-size: 15px; }
+.plan > p { color: var(--fg-muted); }
+.plan ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; align-content: start; }
+.plan li { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 10px; font-size: 15px; }
+.plan li svg { width: 18px; height: 18px; margin-top: 3px; color: var(--ok); }
+.plan li.later svg { color: var(--fg-muted); }
+.plan li.later { color: var(--fg-muted); }
+.plan .ds-btn { width: 100%; }
+.pricing-note { margin-top: 24px; color: var(--fg-muted); font-size: 14px; max-width: 80ch; }
+
+/* FAQ */
+.faq { display: grid; gap: 0; border-top: 1px solid var(--border); max-width: 860px; }
+.faq details { border-bottom: 1px solid var(--border); }
+.faq summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 16px;
+  padding: 20px 4px; font-weight: 500; font-size: 17px; min-height: 44px; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary svg { width: 18px; height: 18px; flex: none; color: var(--fg-muted); transition: transform 200ms ease; }
+.faq details[open] summary svg { transform: rotate(45deg); }
+.faq details p { padding: 0 4px 22px; color: var(--fg-muted); max-width: 68ch; }
+
+/* Deploy */
+.deploy .ds-container { display: grid; gap: 40px; }
+.deploy-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+@media (max-width: 860px) { .deploy-grid { grid-template-columns: minmax(0, 1fr); } }
+.ds-code { min-width: 0; }
+.ds-code__bar > span { font-weight: 500; }
+.ds-code pre .t-c { display: block; }
+
+
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0ms !important; animation: none !important; }
+}
+
+/* ---- Site additions ------------------------------------------------- */
+html:not([lang="ko"]) .ko-only { display: none; }
+html[lang="ko"] .en-only { display: none; }
+
+/* Page hero (pricing, docs index) */
+.page-hero { border-top: 0; padding-block: 72px 48px; }
+.page-hero .ds-container { display: grid; gap: 16px; }
+.page-hero h1 { font-size: clamp(34px, 4.4vw, 52px); line-height: 1.1; letter-spacing: -0.025em; max-width: 22ch; }
+:lang(ko) .page-hero h1 { letter-spacing: -0.01em; line-height: 1.25; }
+.page-pricing .page-hero + section, .page-docs .page-hero + section, .page-privacy .page-hero + section { border-top: 0; padding-top: 0; }
+.page-privacy .prose > h2:first-child { margin-top: 0; }
+
+/* Pricing extras */
+.notify { display: grid; gap: 12px; }
+.notify p { color: var(--fg-muted); font-size: 14px; }
+.notify-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.notify-row .ds-btn { flex: 1 1 auto; }
+/* Comparison tables are .ds-table; these keep their columns readable and mark what is available. */
+.compare { min-width: 720px; }
+.compare tbody th { font-weight: 500; width: 28%; }
+.compare td { color: var(--fg-muted); }
+.compare .yes { color: var(--ok); }
+.compare .cell { display: inline-flex; align-items: center; gap: 8px; }
+.compare .cell svg { width: 16px; height: 16px; flex: none; }
+.more-link { display: inline-flex; align-items: center; gap: 6px; margin-top: 28px; color: var(--link); font-weight: 500; }
+.more-link svg { width: 16px; height: 16px; }
+
+/* Article text is .ds-prose. Gori adds a page-sized h1. */
+.prose { min-width: 0; }
+.prose > h1 { font-size: clamp(32px, 4vw, 44px); }
+.prose > :is(h2, h3) { position: relative; scroll-margin-top: 96px; }
+/* Long identifiers in table cells must wrap anywhere, or a column pushes the table wider than the page. */
+.prose :not(pre) > code { overflow-wrap: anywhere; }
+
+
+/* Agents */
+.agent-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+@media (max-width: 900px) { .agent-grid { grid-template-columns: minmax(0, 1fr); } }
+.agent-card { display: grid; gap: 12px; align-content: start; padding: 24px; color: inherit; text-decoration: none; min-width: 0; transition: border-color 150ms ease; }
+.agent-card:hover { border-color: var(--border-strong); }
+.agent-card h3 { font-size: 19px; }
+.agent-card p { color: var(--fg-muted); font-size: 15px; }
+.agent-card code { font-size: 13px; color: var(--fg); background: var(--bg-sunken); border-radius: 6px; padding: 8px 10px; overflow-x: auto; white-space: nowrap; }
+.paths { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; align-items: start; }
+@media (max-width: 960px) { .paths { grid-template-columns: minmax(0, 1fr); } }
+.path { display: grid; gap: 16px; min-width: 0; padding: 28px; border: 1px solid var(--border); border-radius: 12px; }
+.path h3 { font-size: 20px; }
+.path > p { color: var(--fg-muted); }
+.path .more-link { margin-top: 0; }
+.path-note { font-size: 14px; color: var(--fg-muted); }
+.compare--small { min-width: 560px; }
+.compare--small tbody th { width: 34%; }
+.compare code { font-size: 13.5px; }
+
+/* Original README banner composition, using the active light/dark palette. */
+.brand-banner { display: flex; align-items: center; justify-content: space-between; gap: 32px;
+  margin-block: 24px; padding: clamp(24px, 5vw, 64px); background: var(--bg); color: var(--fg);
+  border: 1px solid var(--border); border-radius: 12px; }
+.brand-banner .wordmark { display: inline-flex; align-items: center; gap: 10px; font-weight: 600; font-size: 30px; }
+.brand-banner .wordmark .ko { font-family: "IBM Plex Sans KR", var(--font-sans); font-weight: 400; color: var(--fg-muted); }
+.banner-title { margin-block: 14px; font-size: clamp(22px, 4vw, 50px); font-weight: 600; line-height: 1.08; letter-spacing: -.02em; }
+.banner-ko { color: var(--fg-muted); font-size: clamp(14px, 2vw, 24px); }
+.brand-banner svg { width: clamp(80px, 17vw, 200px); flex-shrink: 0; }
+@media (max-width: 480px) { .brand-banner { gap: 16px; padding: 20px; } .brand-banner svg { width: 64px; } }
+
+/* The footer's link columns sit together on the right, not spread across it; on phones they start at the left. */
+.ds-footer__links { grid-template-columns: repeat(auto-fit, minmax(9rem, max-content)); justify-content: end; column-gap: var(--space-7); }
+@media (max-width: 40rem) { .ds-footer__links { justify-content: start; } }
+
+/* Integrations: the homepage list and the page of every tool. minmax(0, …) lets a column be narrower than a long tool id. */
+.integration-icon { display: grid; place-items: center; flex: none; width: 44px; height: 44px; border-radius: 10px; background: var(--bg-sunken); color: var(--fg); }
+.integration-icon svg { width: 22px; height: 22px; }
+.integration-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.integration-row { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 16px; align-items: center; padding: 16px 20px; color: inherit; transition: border-color 150ms ease; }
+.integration-row:hover { border-color: var(--border-strong); }
+.integration-text { display: grid; gap: 2px; min-width: 0; }
+.integration-text strong { font-size: 17px; font-weight: 600; }
+.integration-text > span, .integration-count { color: var(--fg-muted); font-size: 14px; }
+.integration-count { white-space: nowrap; }
+@media (max-width: 600px) { .integration-row { grid-template-columns: auto minmax(0, 1fr); } .integration-count { grid-column: 2; } }
+.integration-head { display: flex; gap: 20px; align-items: flex-start; }
+.integration-head .head { margin-bottom: 32px; min-width: 0; }
+.integration-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; color: var(--fg-muted); font-size: 14px; }
+.tool-list { list-style: none; margin: 0; padding: 0; }
+.tool-row { display: grid; grid-template-columns: minmax(0, 20rem) minmax(0, 1fr) auto; gap: 8px 20px; align-items: baseline; padding: 12px 0; border-top: 1px solid var(--border); }
+.tool-row code { color: var(--fg); font-size: 14px; overflow-wrap: anywhere; }
+.tool-row > span:not(.ds-badge) { color: var(--fg-muted); font-size: 14px; }
+@media (max-width: 760px) { .tool-row { grid-template-columns: minmax(0, 1fr); gap: 4px; } .tool-row .ds-badge { justify-self: start; } .integration-head { flex-direction: column; gap: 12px; } }
