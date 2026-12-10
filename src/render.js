@@ -57,9 +57,8 @@ export function pricingCards(root) {
       ${li('plan.cloud.f3', 'Usage reporting and quotas', 'later')}
     </ul>
     <div class="notify">
-      <p data-i18n="plan.cloud.notify">Watch the repository for release news, or email us to hear when Cloud opens.</p>
+      <p data-i18n="plan.cloud.notify">Email us to hear when Cloud opens.</p>
       <div class="notify-row">
-        <a class="ds-btn ds-btn--secondary ds-btn--lg" href="${REPO}" data-i18n="plan.cloud.watch">Watch on GitHub</a>
         <a class="ds-btn ds-btn--ghost ds-btn--lg" href="mailto:${CONTACT}?subject=Gori%20Cloud%20waitlist" data-i18n="plan.cloud.email">Email us</a>
       </div>
     </div>
@@ -76,6 +75,90 @@ export function pricingCards(root) {
     <a class="ds-btn ds-btn--secondary ds-btn--lg" href="mailto:${CONTACT}?subject=Gori%20support" data-i18n="plan.sup.email">Email us</a>
   </article>
 </div>`;
+}
+
+// Integrations come from the released @gorihq/integrations package, so these lists are the real catalog.
+// The design system has no brand marks and each provider's logo has its own usage rules: one generic icon each.
+const INTEGRATION_ICON = {
+  kakao_search: 'map-pin',
+  dart: 'file-text',
+  gmail: 'mail',
+  youtube: 'play',
+  instagram: 'layout-dashboard',
+  kakao: 'send',
+  naver: 'user',
+};
+const integrationIcon = (id) =>
+  `<span class="integration-icon" aria-hidden="true">${icon(INTEGRATION_ICON[id] ?? 'plug')}</span>`;
+// The package carries its text in both languages; site.css shows the one that matches <html lang>.
+const both = ({ en, ko }) =>
+  `<span class="en-only">${escapeHtml(en)}</span><span class="ko-only" lang="ko">${escapeHtml(ko)}</span>`;
+const firstSentence = (text) => text.split(/(?<=\.)\s/)[0];
+const CONNECT = {
+  oauth: { en: 'OAuth connection', ko: 'OAuth 연결' },
+  own_key_only: { en: 'Your own API key', ko: '직접 발급한 API 키' },
+  platform_key: { en: 'API key', ko: 'API 키' },
+};
+const ACCESS = {
+  read: { en: 'Read', ko: '읽기' },
+  write: { en: 'Write', ko: '쓰기' },
+};
+const toolCount = (n) => both({ en: `${n} tools`, ko: `도구 ${n}개` });
+
+/** Homepage: one row per integration, linking to its section on the integrations page. */
+export function integrationList(integrations, root) {
+  const rows = integrations.map(
+    (
+      i,
+    ) => `<li><a class="integration-row ds-card" href="${root}integrations.html#${i.id}">
+    ${integrationIcon(i.id)}
+    <span class="integration-text"><strong>${both(i.name)}</strong><span>${both({ en: firstSentence(i.description.en), ko: firstSentence(i.description.ko) })}</span></span>
+    <span class="integration-count">${toolCount(i.tools.length)}</span>
+  </a></li>`,
+  );
+  return `<ul class="integration-list">\n${rows.join('\n')}\n</ul>`;
+}
+
+/** Integrations page: every integration with every tool (and trigger) it ships. */
+export function integrationSections(integrations) {
+  const row = (id, text, badge) =>
+    `<li class="tool-row"><code>${escapeHtml(id)}</code><span>${both(text)}</span>${badge}</li>`;
+  return integrations
+    .map((i) => {
+      const tools = i.tools.map((t) =>
+        row(
+          t.id,
+          { en: t.summary, ko: t.description },
+          `<span class="ds-badge${t.access === 'write' ? ' ds-badge--accent' : ''}"><span class="ds-badge__dot"></span>${both(ACCESS[t.access] ?? ACCESS.read)}</span>`,
+        ),
+      );
+      const triggers = (i.triggers ?? []).map((t) =>
+        row(
+          t.id,
+          {
+            en: 'Trigger: sends each new item to your webhook.',
+            ko: '트리거: 새 항목을 웹훅으로 보냅니다.',
+          },
+          `<span class="ds-badge"><span class="ds-badge__dot"></span>${both({ en: 'Trigger', ko: '트리거' })}</span>`,
+        ),
+      );
+      return `<section id="${i.id}" class="integration" aria-labelledby="int-${i.id}">
+  <div class="ds-container">
+    <div class="integration-head">
+      ${integrationIcon(i.id)}
+      <div class="head">
+        <h2 class="ds-section__title" id="int-${i.id}">${both(i.name)}</h2>
+        <p class="lede">${both(i.description)}</p>
+        <p class="integration-meta"><span class="ds-badge"><span class="ds-badge__dot"></span>${both(CONNECT[i.kind] ?? CONNECT.platform_key)}</span><span>${toolCount(i.tools.length)}</span></p>
+      </div>
+    </div>
+    <ul class="tool-list">
+${[...tools, ...triggers].join('\n')}
+    </ul>
+  </div>
+</section>`;
+    })
+    .join('\n\n');
 }
 
 // Links that leave the site (the documentation) are absolute; the rest are relative to the site root.
@@ -101,6 +184,7 @@ function footer(root) {
       <div class="ds-footer__links">
         ${col('product', 'footer.product', 'Product', [
           ['agents.html', 'nav.agents', 'Agents'],
+          ['integrations.html', 'nav.integrations', 'Integrations'],
           ['index.html#how', 'nav.how', 'How it works'],
           ['pricing.html', 'nav.pricing', 'Pricing'],
           [DOCS, 'nav.docs', 'Documentation'],
@@ -118,6 +202,7 @@ export function layout({ title, description, root, page, body, path }) {
   const nav =
     [
       ['agents.html', 'nav.agents', 'Agents', 'agents'],
+      ['integrations.html', 'nav.integrations', 'Integrations', 'integrations'],
       ['index.html#how', 'nav.how', 'How it works', null],
       ['pricing.html', 'nav.pricing', 'Pricing', 'pricing'],
       [DOCS, 'nav.docs', 'Documentation', null],

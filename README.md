@@ -1,6 +1,6 @@
 # gorihq
 
-The public website for Gori and Gori Cloud: homepage, agents page, pricing, and the legal pages (website privacy, terms of
+The public website for Gori and Gori Cloud: homepage, agents page, integrations, pricing, and the legal pages (website privacy, terms of
 service, refund policy, Gori Cloud privacy policy). Static HTML, published at https://nyt87.github.io/gorihq/.
 
 There is no documentation here. It lives with the code it describes, in [NYT87/gori](https://github.com/NYT87/gori/tree/main/docs),
@@ -33,6 +33,8 @@ Source must be **GitHub Actions**. When the hosting address changes, update `SIT
 - `src/client.js`: the Korean strings, keyed by `data-i18n`, and the language and theme controls. English and Korean change
   together; on the legal pages a test checks that every string has a Korean one with the same links and numbers.
 - `src/render.js`: the shared layout, header, footer and the plan cards.
+- Integrations (the homepage list and `integrations.html`) are generated from the `@gorihq/integrations` package pinned in
+  `package.json`: names, descriptions and tools, in both languages. To show a new release's integrations, bump that version.
 - `src/site.css`: layout and the parts that are Gori's own. Everything else comes from `@nyt87/tokens` and `@nyt87/ui`.
 
 Rules the tests enforce:

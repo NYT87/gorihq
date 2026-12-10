@@ -112,60 +112,11 @@ POST /v1/tools/{id}/execute</div></li>
 <section id="providers" aria-labelledby="prov-h">
   <div class="ds-container">
     <div class="head">
-      <div class="eyebrow" data-i18n="prov.eyebrow">Providers</div>
+      <div class="eyebrow" data-i18n="prov.eyebrow">Integrations</div>
       <h2 class="ds-section__title" id="prov-h" data-i18n="prov.title">Start with the services Korea already uses.</h2>
     </div>
-    <div class="providers">
-      <div class="provider ds-card">
-        <h3>Naver <small lang="ko">네이버</small></h3>
-        <div class="tool"><code>naver.get_profile</code><span data-i18n="prov.naver.profile">Read a connected Naver account's profile.</span></div>
-        <div class="tool"><code>naver.create_calendar_event</code><span data-i18n="prov.naver.create">Create a Naver calendar event.</span></div>
-      </div>
-      <div class="provider ds-card">
-        <h3>Kakao <small lang="ko">카카오</small></h3>
-        <div class="tool"><code>kakao_search.search_places</code><span data-i18n="prov.kakao">Search places by keyword.</span></div>
-        <div class="tool"><code>kakao.get_profile</code><span data-i18n="prov.kakao.profile">Read a connected Kakao account's profile.</span></div>
-        <div class="tool"><code>kakao.send_to_me</code><span data-i18n="prov.kakao.send">Send yourself a KakaoTalk message.</span></div>
-        <div class="tool"><code>kakao.list_calendars</code><span data-i18n="prov.kakao.calendars">List KakaoTalk calendars.</span></div>
-        <div class="tool"><code>kakao.list_calendar_events</code><span data-i18n="prov.kakao.events">Read KakaoTalk calendar events.</span></div>
-      </div>
-      <div class="provider ds-card">
-        <h3>OpenDART <small lang="ko">전자공시</small></h3>
-        <div class="tool"><code>dart.list_disclosures</code><span data-i18n="prov.dart.list">Search corporate disclosures.</span></div>
-        <div class="tool"><code>dart.get_company</code><span data-i18n="prov.dart.company">Look up a company profile.</span></div>
-        <div class="tool"><code>dart.get_financial_accounts</code><span data-i18n="prov.dart.financials">Read key financial accounts from a report.</span></div>
-        <div class="tool"><code>dart.get_largest_shareholders</code><span data-i18n="prov.dart.shareholders">Read the largest shareholders.</span></div>
-        <p class="provider-note" data-i18n="prov.dart.note">Thirteen read-only tools on the workspace's own key, including full statements, ratios, dividends, people and holdings.</p>
-      </div>
-      <div class="provider ds-card">
-        <h3>Google <small>Gmail</small></h3>
-        <div class="tool"><code>gmail.search_messages</code><span data-i18n="prov.gmail.search">Search a connected account's mail.</span></div>
-        <div class="tool"><code>gmail.get_message</code><span data-i18n="prov.gmail.get">Read one message.</span></div>
-        <div class="tool"><code>gmail.send_email</code><span data-i18n="prov.gmail.send">Send an email.</span></div>
-        <p class="provider-note" data-i18n="prov.gmail.note">Ten tools, writes included, through an OAuth connection.</p>
-      </div>
-      <div class="provider ds-card">
-        <h3>YouTube <small lang="ko">유튜브</small></h3>
-        <div class="tool"><code>youtube.search_videos</code><span data-i18n="prov.youtube.search">Search videos.</span></div>
-        <div class="tool"><code>youtube.get_video</code><span data-i18n="prov.youtube.video">Read video details and counts.</span></div>
-        <div class="tool"><code>youtube.get_channel</code><span data-i18n="prov.youtube.channel">Read a channel, its uploads and playlists.</span></div>
-        <div class="tool"><code>youtube.create_playlist</code><span data-i18n="prov.youtube.create">Create a playlist.</span></div>
-        <p class="provider-note" data-i18n="prov.youtube.note">Twenty-two tools on the same Google connections, including playlist, video and comment writes.</p>
-      </div>
-      <div class="provider ds-card">
-        <h3>Instagram <small lang="ko">인스타그램</small></h3>
-        <div class="tool"><code>instagram.list_media</code><span data-i18n="prov.instagram.media">List a connected account's posts.</span></div>
-        <div class="tool"><code>instagram.list_comments</code><span data-i18n="prov.instagram.comments">Read the comments on a post.</span></div>
-        <div class="tool"><code>instagram.get_account_insights</code><span data-i18n="prov.instagram.insights">Read account and post insights.</span></div>
-        <div class="tool"><code>instagram.create_post</code><span data-i18n="prov.instagram.post">Publish a post.</span></div>
-        <p class="provider-note" data-i18n="prov.instagram.note">Thirteen tools on connected Business or Creator accounts, including posting and comment moderation.</p>
-      </div>
-      <div class="provider more ds-card">
-        <h3 data-i18n="prov.more.t">More coming</h3>
-        <p data-i18n="prov.more">Connectors are added one tested tool at a time. Tell us which service you need next.</p>
-        <a href="{{repo}}/issues/new" data-i18n="prov.more.link">Open an issue</a>
-      </div>
-    </div>
+    {{integrations_list}}
+    <a class="more-link" href="{{root}}integrations.html"><span data-i18n="prov.all">Every integration and tool</span>{{icon.arrow}}</a>
   </div>
 </section>
 

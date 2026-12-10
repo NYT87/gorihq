@@ -114,18 +114,6 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .ds-badge { white-space: nowrap; }
 
 /* Providers */
-.providers { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr)); gap: 20px; }
-.provider-note { color: var(--fg-muted); font-size: 14px; }
-/* minmax(0, 1fr): a column may be narrower than its longest word, so a long tool id wraps and stays in the card. */
-.provider { padding: 24px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; align-content: start; min-width: 0; }
-.provider h3 { font-size: 18px; display: flex; align-items: baseline; gap: 8px; }
-.provider h3 small { font-weight: 400; color: var(--fg-muted); font-size: 15px; font-family: "IBM Plex Sans KR", var(--font-sans); }
-.tool { display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; }
-.tool code { color: var(--fg); font-size: 14px; overflow-wrap: anywhere; }
-.tool span { color: var(--fg-muted); font-size: 14px; }
-.provider.more { background: transparent; border-style: dashed; }
-.provider.more p { color: var(--fg-muted); }
-.provider.more a { color: var(--link); }
 
 /* Pricing */
 .plans { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; align-items: stretch; }
@@ -172,13 +160,14 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 
 /* ---- Site additions ------------------------------------------------- */
 html:not([lang="ko"]) .ko-only { display: none; }
+html[lang="ko"] .en-only { display: none; }
 
 /* Page hero (pricing, docs index) */
 .page-hero { border-top: 0; padding-block: 72px 48px; }
 .page-hero .ds-container { display: grid; gap: 16px; }
 .page-hero h1 { font-size: clamp(34px, 4.4vw, 52px); line-height: 1.1; letter-spacing: -0.025em; max-width: 22ch; }
 :lang(ko) .page-hero h1 { letter-spacing: -0.01em; line-height: 1.25; }
-.page-pricing .page-hero + section, .page-docs .page-hero + section, .page-privacy .page-hero + section { border-top: 0; padding-top: 0; }
+.page-pricing .page-hero + section, .page-integrations .page-hero + section, .page-docs .page-hero + section, .page-privacy .page-hero + section { border-top: 0; padding-top: 0; }
 .page-privacy .prose > h2:first-child { margin-top: 0; }
 
 /* Pricing extras */
@@ -237,3 +226,23 @@ html:not([lang="ko"]) .ko-only { display: none; }
 /* The footer's link columns sit together on the right, not spread across it; on phones they start at the left. */
 .ds-footer__links { grid-template-columns: repeat(auto-fit, minmax(9rem, max-content)); justify-content: end; column-gap: var(--space-7); }
 @media (max-width: 40rem) { .ds-footer__links { justify-content: start; } }
+
+/* Integrations: the homepage list and the page of every tool. minmax(0, …) lets a column be narrower than a long tool id. */
+.integration-icon { display: grid; place-items: center; flex: none; width: 44px; height: 44px; border-radius: 10px; background: var(--bg-sunken); color: var(--fg); }
+.integration-icon svg { width: 22px; height: 22px; }
+.integration-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.integration-row { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 16px; align-items: center; padding: 16px 20px; color: inherit; transition: border-color 150ms ease; }
+.integration-row:hover { border-color: var(--border-strong); }
+.integration-text { display: grid; gap: 2px; min-width: 0; }
+.integration-text strong { font-size: 17px; font-weight: 600; }
+.integration-text > span, .integration-count { color: var(--fg-muted); font-size: 14px; }
+.integration-count { white-space: nowrap; }
+@media (max-width: 600px) { .integration-row { grid-template-columns: auto minmax(0, 1fr); } .integration-count { grid-column: 2; } }
+.integration-head { display: flex; gap: 20px; align-items: flex-start; }
+.integration-head .head { margin-bottom: 32px; min-width: 0; }
+.integration-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; color: var(--fg-muted); font-size: 14px; }
+.tool-list { list-style: none; margin: 0; padding: 0; }
+.tool-row { display: grid; grid-template-columns: minmax(0, 20rem) minmax(0, 1fr) auto; gap: 8px 20px; align-items: baseline; padding: 12px 0; border-top: 1px solid var(--border); }
+.tool-row code { color: var(--fg); font-size: 14px; overflow-wrap: anywhere; }
+.tool-row > span:not(.ds-badge) { color: var(--fg-muted); font-size: 14px; }
+@media (max-width: 760px) { .tool-row { grid-template-columns: minmax(0, 1fr); gap: 4px; } .tool-row .ds-badge { justify-self: start; } .integration-head { flex-direction: column; gap: 12px; } }

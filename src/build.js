@@ -3,7 +3,17 @@
 import { mkdir, readFile, writeFile, copyFile, rm } from 'node:fs/promises';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { DOCS, DOC_FILES, ICON, REPO, layout, pricingCards } from './render.js';
+import integrations from '@gorihq/integrations';
+import {
+  DOCS,
+  DOC_FILES,
+  ICON,
+  REPO,
+  integrationList,
+  integrationSections,
+  layout,
+  pricingCards,
+} from './render.js';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const repoRoot = resolve(here, '..');
@@ -20,6 +30,8 @@ const FONTS = [
 function fill(template, root) {
   return template
     .replaceAll('{{pricing_cards}}', pricingCards(root))
+    .replaceAll('{{integrations_list}}', integrationList(integrations, root))
+    .replaceAll('{{integrations_all}}', integrationSections(integrations))
     .replaceAll('{{root}}', root)
     .replaceAll('{{repo}}', REPO)
     .replaceAll('{{docs_home}}', DOCS)
@@ -56,6 +68,14 @@ export async function build(outDir = join(repoRoot, '_site')) {
       title: 'Gori for agents',
       description:
         'Connect AI agents to Naver, Kakao, and other Korean services: typed tools over MCP or HTTP tool calling.',
+    },
+    {
+      src: 'integrations.html',
+      out: 'integrations.html',
+      page: 'integrations',
+      title: 'Integrations',
+      description:
+        'Every integration that ships with Gori and every tool in it: Kakao, Naver, OpenDART, Gmail, YouTube and Instagram.',
     },
     {
       src: 'pricing.html',

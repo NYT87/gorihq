@@ -7,7 +7,15 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { defineTheme } from '@nyt87/tokens/theme';
 import { gori } from '@nyt87/tokens/themes';
-import { DOCS, REPO, layout, pricingCards } from '../src/render.js';
+import integrations from '@gorihq/integrations';
+import {
+  DOCS,
+  REPO,
+  integrationList,
+  integrationSections,
+  layout,
+  pricingCards,
+} from '../src/render.js';
 import { build } from '../src/build.js';
 
 test('pricing never shows an invented price for Cloud', () => {
@@ -44,6 +52,7 @@ test('build writes the public pages, no documentation, and no stale licence or p
       'agents.html',
       'cloud-privacy.html',
       'index.html',
+      'integrations.html',
       'pricing.html',
       'privacy.html',
       'refunds.html',
@@ -164,8 +173,8 @@ test('layout uses the shared header and footer with a working menu and no leftov
   );
   assert.equal(
     (html.match(/class="ds-header__link"/g) ?? []).length,
-    10,
-    'five links in the bar and five in the menu panel',
+    12,
+    'six links in the bar and six in the menu panel',
   );
   assert.doesNotMatch(
     html,
@@ -609,4 +618,40 @@ test('the cloud privacy policy names refresh tokens, a legal basis, the transfer
     ['cprivacy.rights.d', '대리인'],
   ])
     assert.ok((koString(client, key) ?? '').includes(text), key);
+});
+
+test('the Cloud plan asks for an email and has no Watch on GitHub button', () => {
+  const html = pricingCards('');
+  const cloud = html.slice(
+    html.indexOf('id="plan-cloud"'),
+    html.indexOf('id="plan-support"'),
+  );
+  assert.doesNotMatch(cloud, /Watch|github\.com/);
+  assert.match(cloud, /mailto:[^"]+\?subject=Gori%20Cloud%20waitlist/);
+});
+
+test('the homepage lists each integration once, and the integrations page lists every tool it ships', () => {
+  const list = integrationList(integrations, '');
+  const page = integrationSections(integrations);
+  assert.ok(integrations.length > 0);
+  for (const i of integrations) {
+    assert.equal(
+      list.split(`href="integrations.html#${i.id}"`).length,
+      2,
+      `${i.id} is on the homepage once`,
+    );
+    assert.ok(page.includes(`<section id="${i.id}"`), `${i.id} has a section`);
+    assert.ok(
+      list.includes(i.name.ko) && page.includes(i.name.ko),
+      `${i.id} has its Korean name`,
+    );
+    for (const t of [...i.tools, ...(i.triggers ?? [])])
+      assert.ok(page.includes(`<code>${t.id}</code>`), `${t.id} is listed`);
+  }
+  assert.doesNotMatch(list, /<code>/, 'the homepage shows no tool ids');
+  assert.doesNotMatch(
+    page,
+    /<span class="(?:en|ko)-only"[^>]*><\/span>/,
+    'no empty text',
+  );
 });
