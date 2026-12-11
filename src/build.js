@@ -3,13 +3,14 @@
 import { mkdir, readFile, writeFile, copyFile, rm } from 'node:fs/promises';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import integrations from '@gorihq/integrations';
+import all from '@gorihq/integrations';
 import {
   DOCS,
   ICON,
   REPO,
   integrationList,
   integrationSections,
+  listed,
   layout,
   pricingCards,
 } from './render.js';
@@ -25,6 +26,8 @@ const FONTS = [
   ['ibm-plex-sans-kr', [400, 500, 600]],
   ['jetbrains-mono', [400, 500]],
 ];
+
+const integrations = listed(all);
 
 function fill(template, root) {
   return template
@@ -73,7 +76,7 @@ export async function build(outDir = join(repoRoot, '_site')) {
       page: 'integrations',
       title: 'Integrations',
       description:
-        'Every integration that ships with Gori and every tool in it: Kakao, Naver, OpenDART, KRX market data, data.go.kr, NTS business status, Solapi, Gmail, YouTube and Instagram.',
+        'Every integration that ships with Gori and every tool in it: Kakao, Naver, OpenDART, data.go.kr, NTS business status, Solapi, Gmail, YouTube and Instagram.',
     },
     {
       src: 'pricing.html',

@@ -86,7 +86,22 @@ const INTEGRATION_ICON = {
   instagram: 'layout-dashboard',
   kakao: 'send',
   naver: 'user',
+  datagokr: 'database',
+  nts: 'shield-check',
+  law: 'book-open',
+  ecos: 'activity',
+  kis: 'layers',
+  google_calendar: 'clock',
+  google_drive: 'cloud',
+  naverworks: 'inbox',
+  cafe24: 'globe',
+  solapi: 'phone',
+  popbill: 'list',
 };
+// Integrations the site does not list. krx: its data licence forbids commercial use, so it is left out until that is decided.
+const UNLISTED = new Set(['krx']);
+export const listed = (integrations) =>
+  integrations.filter((i) => !UNLISTED.has(i.id));
 const integrationIcon = (id) =>
   `<span class="integration-icon" aria-hidden="true">${icon(INTEGRATION_ICON[id] ?? 'plug')}</span>`;
 // The package carries its text in both languages; site.css shows the one that matches <html lang>.
@@ -97,6 +112,7 @@ const CONNECT = {
   oauth: { en: 'OAuth connection', ko: 'OAuth 연결' },
   own_key_only: { en: 'Your own API key', ko: '직접 발급한 API 키' },
   platform_key: { en: 'API key', ko: 'API 키' },
+  keyless: { en: 'No key needed', ko: '키 불필요' },
 };
 const ACCESS = {
   read: { en: 'Read', ko: '읽기' },

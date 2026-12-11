@@ -7,12 +7,13 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { defineTheme } from '@nyt87/tokens/theme';
 import { gori } from '@nyt87/tokens/themes';
-import integrations from '@gorihq/integrations';
+import all from '@gorihq/integrations';
 import {
   DOCS,
   REPO,
   integrationList,
   integrationSections,
+  listed,
   layout,
   pricingCards,
 } from '../src/render.js';
@@ -628,7 +629,27 @@ test('the Cloud plan asks for an email and has no Watch on GitHub button', () =>
   assert.match(cloud, /mailto:[^"]+\?subject=Gori%20Cloud%20waitlist/);
 });
 
+test('an unlisted integration is on no page', async () => {
+  assert.deepEqual(
+    listed([{ id: 'krx' }, { id: 'dart' }]).map((i) => i.id),
+    ['dart'],
+  );
+  const out = await mkdtemp(join(tmpdir(), 'gori-site-'));
+  try {
+    await build(out);
+    for (const page of ['index.html', 'integrations.html'])
+      // Its section, its link and its tool ids; another integration may still name the exchange in a description.
+      assert.doesNotMatch(
+        await readFile(join(out, page), 'utf8'),
+        /id="krx"|#krx"|<code>krx\./,
+      );
+  } finally {
+    await rm(out, { recursive: true, force: true });
+  }
+});
+
 test('the homepage lists each integration once, and the integrations page lists every tool it ships', () => {
+  const integrations = listed(all);
   const list = integrationList(integrations, '');
   const page = integrationSections(integrations);
   assert.ok(integrations.length > 0);
