@@ -4,7 +4,7 @@
     <div class="ds-hero hero-copy">
       <div class="eyebrow" data-i18n="hero.eyebrow">Open source · Apache-2.0</div>
       <h1 class="ds-hero__title" data-i18n="hero.title">Korean services.<br>Connected to your agents.</h1>
-      <p class="ds-hero__lead" data-i18n="hero.sub">The tool layer for AI agents. Naver, Kakao, OpenDART, KRX market data, data.go.kr, NTS business status, Solapi, Gmail, YouTube and Instagram as typed tools your agent calls over MCP or a plain HTTP API, on your own Cloudflare account or Docker host.</p>
+      <p class="ds-hero__lead" data-i18n="hero.sub">The tool layer for AI agents. Naver, Kakao, OpenDART, Solapi, Gmail, YouTube and more as typed tools your agent calls over MCP or a plain HTTP API, on your own Cloudflare account or Docker host.</p>
       <div class="ds-hero__actions">
         <a class="ds-btn ds-btn--primary ds-btn--lg" href="#deploy"><span data-i18n="cta.selfhost">Self-host Gori</span>{{icon.arrow}}</a>
         <a class="ds-btn ds-btn--secondary ds-btn--lg" href="{{repo}}" data-i18n="cta.github">View on GitHub</a>
@@ -82,7 +82,7 @@
     </div>
     <ol class="ds-steps steps">
       <li><h3 class="ds-steps__title" data-i18n="how.s1.t">Deploy</h3><p class="ds-steps__text" data-i18n="how.s1.d">Run the Node server with Docker Compose and PostgreSQL, or deploy the same core to Cloudflare Workers.</p><div class="snippet">docker compose up --build -d</div></li>
-      <li><h3 class="ds-steps__title" data-i18n="how.s2.t">Switch on integrations</h3><p class="ds-steps__text" data-i18n="how.s2.d">On the admin dashboard, choose which workspaces may use Naver, Kakao, OpenDART, KRX market data, data.go.kr, NTS business status, Solapi, Gmail, YouTube and Instagram, and enter your platform keys. They are encrypted in your own database.</p><div class="snippet">/admin/ → Integrations</div></li>
+      <li><h3 class="ds-steps__title" data-i18n="how.s2.t">Switch on integrations</h3><p class="ds-steps__text" data-i18n="how.s2.d">On the admin dashboard, choose which workspaces may use Naver, Kakao, OpenDART, Gmail, YouTube and Instagram, and enter your platform keys. They are encrypted in your own database.</p><div class="snippet">/admin/ → Integrations</div></li>
       <li><h3 class="ds-steps__title" data-i18n="how.s3.t">Call tools from your agent</h3><p class="ds-steps__text" data-i18n="how.s3.d">Give your agent the catalog as tools and forward its calls to Gori. Inputs are validated against each tool's JSON Schema. Or connect over MCP: Claude Code, Cursor and other MCP clients list the tools themselves.</p><div class="snippet">GET  /v1/tools
 POST /v1/tools/{id}/execute</div></li>
     </ol>
