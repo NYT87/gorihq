@@ -73,7 +73,7 @@ export async function build(outDir = join(repoRoot, '_site')) {
       page: 'integrations',
       title: 'Integrations',
       description:
-        'Every integration that ships with Gori and every tool in it: Kakao, Naver, OpenDART, Gmail, YouTube and Instagram.',
+        'Every integration that ships with Gori and every tool in it: Kakao, Naver, OpenDART, KRX market data, data.go.kr, NTS business status, Solapi, Gmail, YouTube and Instagram.',
     },
     {
       src: 'pricing.html',

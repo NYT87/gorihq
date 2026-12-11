@@ -215,7 +215,7 @@
     'hero.eyebrow': '오픈 소스 · Apache-2.0',
     'hero.title': '한국 서비스를<br>에이전트와 잇습니다.',
     'hero.sub':
-      'AI 에이전트를 위한 도구 계층. 네이버, 카카오, OpenDART, Gmail, YouTube, Instagram을 타입이 정의된 도구로 제공하고, 에이전트는 MCP나 일반 HTTP API로 호출합니다. 내 Cloudflare 계정이나 Docker 호스트에서 실행됩니다.',
+      'AI 에이전트를 위한 도구 계층. 네이버, 카카오, OpenDART, KRX 시세, 공공데이터포털, 국세청 사업자등록 상태조회, 솔라피, Gmail, YouTube, Instagram을 타입이 정의된 도구로 제공하고, 에이전트는 MCP나 일반 HTTP API로 호출합니다. 내 Cloudflare 계정이나 Docker 호스트에서 실행됩니다.',
     'hero.noacct': 'Gori 계정 불필요',
     'cta.selfhost': 'Gori 직접 호스팅하기',
     'cta.github': 'GitHub에서 보기',
@@ -232,7 +232,7 @@
       'Docker Compose와 PostgreSQL로 Node 서버를 실행하거나, 같은 코어를 Cloudflare Workers에 배포하세요.',
     'how.s2.t': '연동 켜기',
     'how.s2.d':
-      '관리자 대시보드에서 네이버, 카카오, OpenDART, Gmail, YouTube, Instagram을 사용할 워크스페이스를 정하고 플랫폼 키를 입력합니다. 키는 내 데이터베이스에 암호화되어 저장됩니다.',
+      '관리자 대시보드에서 네이버, 카카오, OpenDART, KRX 시세, 공공데이터포털, 국세청 사업자등록 상태조회, 솔라피, Gmail, YouTube, Instagram을 사용할 워크스페이스를 정하고 플랫폼 키를 입력합니다. 키는 내 데이터베이스에 암호화되어 저장됩니다.',
     'how.s3.t': '에이전트에서 도구 호출',
     'how.s3.d':
       '카탈로그를 에이전트에 도구로 제공하고 호출을 Gori로 전달하세요. 입력값은 각 도구의 JSON Schema로 검증됩니다. 또는 MCP로 연결하세요. Claude Code, Cursor 등 MCP 클라이언트가 도구를 직접 불러옵니다.',
