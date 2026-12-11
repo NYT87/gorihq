@@ -117,7 +117,7 @@
       '계정을 찾을 수 있도록 워크스페이스 이름과 함께 <a href="mailto:nyt87@proton.me?subject=Gori%20Cloud%20refund">nyt87@proton.me</a>로 이메일을 보내 주세요. 3영업일 이내에 답변드립니다. 법이 허용하는 다른 방법으로도 청약철회를 할 수 있습니다.',
     'cprivacy.eyebrow': '클라우드 개인정보',
     'cprivacy.title': 'Gori Cloud 개인정보 처리방침입니다.',
-    'cprivacy.updated': '최종 수정일: 2026년 12월 10일',
+    'cprivacy.updated': '최종 수정일: 2026년 12월 12일',
     'cprivacy.notice':
       '<strong>미리 보기 단계입니다.</strong> Gori Cloud는 현재 초대받은 사용자만 쓸 수 있는 비공개 미리 보기이며, 판매되는 것은 없습니다. 이 방침은 미리 보기를 이용하는 모든 분께 지금부터 적용됩니다. 결제에 관한 부분은 유료 요금제가 출시될 때 효력이 발생합니다. 웹사이트 자체에는 <a href="privacy.html">웹사이트 개인정보 처리방침</a>이 적용됩니다.',
     'cprivacy.who.t': '개인정보 처리 책임',
@@ -133,9 +133,9 @@
     'cprivacy.collect.3':
       '<strong>제공자 자격 증명:</strong> 여러분 대신 제공자를 호출하기 위해 여러분이 추가한 네이버, 카카오 등의 자격 증명(암호화해 저장).',
     'cprivacy.collect.4':
-      '<strong>연결된 Google 계정:</strong> 여러분이 호출하는 Gmail·YouTube 도구(메일 발송, 임시보관함·라벨 관리, 재생목록·동영상·댓글 관리 포함)를 실행하기 위한 계정 이메일 주소, 여러분이 붙인 이름, 허용한 권한, 액세스 토큰과 갱신 토큰(암호화해 저장).',
+      '<strong>연결된 Google 계정:</strong> 여러분이 호출하는 Gmail·YouTube·Google 캘린더·Google 드라이브 도구(메일 발송, 임시보관함·라벨 관리, 재생목록·동영상·댓글 관리, 캘린더 일정 생성·변경·삭제, 파일 읽기와 새 파일 생성 포함)를 실행하기 위한 계정 이메일 주소, 여러분이 붙인 이름, 허용한 권한, 액세스 토큰과 갱신 토큰(암호화해 저장).',
     'cprivacy.collect.4b':
-      '<strong>그 밖의 연결된 계정:</strong> 카카오, 네이버, 인스타그램 계정을 연결하면 마찬가지로 해당 제공자의 도구를 실행하기 위한 계정 식별자, 여러분이 붙인 이름, 허용한 권한, 토큰(암호화해 저장).',
+      '<strong>그 밖의 연결된 계정:</strong> 카카오, 네이버, 네이버 웍스, 인스타그램, 카페24 계정을 연결하면 마찬가지로 해당 제공자의 도구를 실행하기 위한 계정 식별자, 여러분이 붙인 이름, 허용한 권한, 토큰(암호화해 저장).',
     'cprivacy.collect.5':
       '<strong>실행 기록:</strong> 사용량을 보여 주고 사용량 한도와 호출 속도 제한을 적용하기 위한, 어떤 도구가 언제 실행되었는지와 그 결과 및 소요 시간.',
     'cprivacy.collect.6':
@@ -153,9 +153,9 @@
       '도구를 호출하면 Gori Cloud는 여러분의 자격 증명으로 해당 제공자에게 인자를 보내고, 응답은 호출한 클라이언트에게만 돌려줍니다. 인자와 응답은 이메일 내용을 포함해 Gori Cloud를 거쳐 갈 뿐 저장되지 않습니다. 다만 승인을 기다리는 쓰기 작업의 인자는 승인, 거부 또는 만료될 때까지 암호화해 보관하며, 그 즉시 삭제합니다.',
     'cprivacy.google.t': 'Google 사용자 데이터',
     'cprivacy.google.d':
-      'Gori Cloud가 Google API에서 받은 정보를 이용하고 전송하는 방식은 Limited Use(제한적 사용) 요건을 포함한 <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API 서비스 사용자 데이터 정책</a>을 준수합니다. Gmail과 YouTube 데이터는 여러분이 호출하는 Gmail·YouTube 도구를 실행하는 데에만 사용합니다. 광고에 쓰거나 판매하거나 AI 모델 학습에 쓰지 않습니다. 여러분이 요청하거나, 보안상 필요하거나, 법이 요구하는 경우가 아니면 누구도 그 내용을 읽지 않습니다.',
+      'Gori Cloud가 Google API에서 받은 정보를 이용하고 전송하는 방식은 Limited Use(제한적 사용) 요건을 포함한 <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API 서비스 사용자 데이터 정책</a>을 준수합니다. Gmail, YouTube, Google 캘린더, Google 드라이브 데이터는 여러분이 호출하는 Gmail·YouTube·Google 캘린더·Google 드라이브 도구를 실행하는 데에만 사용합니다. 광고에 쓰거나 판매하거나 AI 모델 학습에 쓰지 않습니다. 여러분이 요청하거나, 보안상 필요하거나, 법이 요구하는 경우가 아니면 누구도 그 내용을 읽지 않습니다.',
     'cprivacy.google.scopes':
-      'Google 계정을 연결할 때 Gori Cloud는 Gmail과 YouTube 중 무엇을 연결하는지에 따라 다음 권한을 요청합니다: 계정 이메일 주소(<code>openid</code>, <code>email</code>), 메일 읽기(<code>gmail.readonly</code>), 메일 발송·임시보관함·메일과 라벨 변경(<code>gmail.send</code>, <code>gmail.compose</code>, <code>gmail.modify</code>, <code>gmail.labels</code>), YouTube 읽기와 관리(<code>youtube.readonly</code>, <code>youtube.force-ssl</code>). 연결은 대시보드에서 언제든지 해제할 수 있으며, 해제하면 Gori Cloud에서 토큰이 삭제됩니다. 권한은 <a href="https://myaccount.google.com/permissions">Google 계정</a>에서 철회할 수 있습니다.',
+      'Google 계정을 연결할 때 Gori Cloud는 Gmail, YouTube, Google 캘린더, Google 드라이브 중 무엇을 연결하는지에 따라 다음 권한을 요청합니다: 계정 이메일 주소(<code>openid</code>, <code>email</code>), 메일 읽기(<code>gmail.readonly</code>), 메일 발송·임시보관함·메일과 라벨 변경(<code>gmail.send</code>, <code>gmail.compose</code>, <code>gmail.modify</code>, <code>gmail.labels</code>), YouTube 읽기와 관리(<code>youtube.readonly</code>, <code>youtube.force-ssl</code>), 캘린더·일정·한가함/바쁨 시간 읽기(<code>calendar.readonly</code>), 캘린더 일정 생성·변경·삭제(<code>calendar.events</code>), 드라이브 파일 검색과 읽기(<code>drive.readonly</code>), 드라이브에 파일 생성(<code>drive.file</code>). 연결은 대시보드에서 언제든지 해제할 수 있으며, 해제하면 Gori Cloud에서 토큰이 삭제됩니다. 권한은 <a href="https://myaccount.google.com/permissions">Google 계정</a>에서 철회할 수 있습니다.',
     'cprivacy.keep.t': '보관 기간',
     'cprivacy.keep.h1': '정보',
     'cprivacy.keep.h2': '보관 기간',

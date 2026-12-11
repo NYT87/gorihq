@@ -535,7 +535,7 @@ test('the cloud privacy policy applies to the preview, states Limited Use and th
     const html = await readFile(join(out, 'cloud-privacy.html'), 'utf8');
     for (const text of [
       'This policy applies now to everyone who uses the preview',
-      'We use Gmail and YouTube data only to run the Gmail and YouTube tools you call',
+      'We use Gmail, YouTube, Google Calendar and Google Drive data only to run the Gmail, YouTube, Google Calendar and Google Drive tools you call',
       // Every Google permission core can ask for (core packages/integrations/src/google.js) is named.
       ...[
         'openid',
@@ -547,6 +547,10 @@ test('the cloud privacy policy applies to the preview, states Limited Use and th
         'gmail.labels',
         'youtube.readonly',
         'youtube.force-ssl',
+        'calendar.readonly',
+        'calendar.events',
+        'drive.readonly',
+        'drive.file',
       ].map((scope) => `<code>${scope}</code>`),
       'a write that waits for approval keeps its arguments, encrypted',
       'one cookie that scripts cannot read',
