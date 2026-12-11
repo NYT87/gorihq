@@ -7,12 +7,13 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { defineTheme } from '@nyt87/tokens/theme';
 import { gori } from '@nyt87/tokens/themes';
-import integrations from '@gorihq/integrations';
+import all from '@gorihq/integrations';
 import {
   DOCS,
   REPO,
   integrationList,
   integrationSections,
+  listed,
   layout,
   pricingCards,
 } from '../src/render.js';
@@ -534,7 +535,7 @@ test('the cloud privacy policy applies to the preview, states Limited Use and th
     const html = await readFile(join(out, 'cloud-privacy.html'), 'utf8');
     for (const text of [
       'This policy applies now to everyone who uses the preview',
-      'We use Gmail and YouTube data only to run the Gmail and YouTube tools you call',
+      'We use Gmail, YouTube, Google Calendar and Google Drive data only to run the Gmail, YouTube, Google Calendar and Google Drive tools you call',
       // Every Google permission core can ask for (core packages/integrations/src/google.js) is named.
       ...[
         'openid',
@@ -546,6 +547,10 @@ test('the cloud privacy policy applies to the preview, states Limited Use and th
         'gmail.labels',
         'youtube.readonly',
         'youtube.force-ssl',
+        'calendar.readonly',
+        'calendar.events',
+        'drive.readonly',
+        'drive.file',
       ].map((scope) => `<code>${scope}</code>`),
       'a write that waits for approval keeps its arguments, encrypted',
       'one cookie that scripts cannot read',
@@ -628,7 +633,27 @@ test('the Cloud plan asks for an email and has no Watch on GitHub button', () =>
   assert.match(cloud, /mailto:[^"]+\?subject=Gori%20Cloud%20waitlist/);
 });
 
+test('an unlisted integration is on no page', async () => {
+  assert.deepEqual(
+    listed([{ id: 'krx' }, { id: 'dart' }]).map((i) => i.id),
+    ['dart'],
+  );
+  const out = await mkdtemp(join(tmpdir(), 'gori-site-'));
+  try {
+    await build(out);
+    for (const page of ['index.html', 'integrations.html'])
+      // Its section, its link and its tool ids; another integration may still name the exchange in a description.
+      assert.doesNotMatch(
+        await readFile(join(out, page), 'utf8'),
+        /id="krx"|#krx"|<code>krx\./,
+      );
+  } finally {
+    await rm(out, { recursive: true, force: true });
+  }
+});
+
 test('the homepage lists each integration once, and the integrations page lists every tool it ships', () => {
+  const integrations = listed(all);
   const list = integrationList(integrations, '');
   const page = integrationSections(integrations);
   assert.ok(integrations.length > 0);
